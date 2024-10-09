@@ -75,6 +75,7 @@ It helps if you're familiar with the basics of API's. Look into: HTTP requests, 
 5. Update `client/index.html` in a way to display the discount in real time. When the user enters a value for the number of adults or kids or changes the number, the total price should be shown. The discount should of course be factored into the total price, if eligible.
 6. Display the total price for a ticket in the shopping basket.
 
+If you're done with tasks 1 through 4 and have some time left, look into the following additional tasks to really complete the shop:
 
 # Task 5: A responsive design (optional)
 
@@ -108,8 +109,6 @@ Work in `map.html` and `map.js`:
 3. After the map has done loading, fetch all attractions from `api/attractions` and display a marker for each attraction. The user should be able to click on the marker to see the attraction name and description. 
 
 # Task 7: Finalizing the prototype (optional)
-
-If you're done with tasks 1 through 5 and have some time left, look into the following additional tasks to really complete the shop:
 
 * Implement `client/admin.html` and a way to edit the ticket prizes, the requirements for the discount and the discount itself.
 * Allow users to order tickets from the discoverable map
