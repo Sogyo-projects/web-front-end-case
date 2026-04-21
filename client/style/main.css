@@ -4,6 +4,7 @@ body {
     margin: 0px;
 
     --primary-color: #007936;
+    --primary-highlight-color: #479C5E;
     --accent-color: #eee;
     --light-text-color: rgb(107, 107, 107);
 }
@@ -11,8 +12,16 @@ body {
 /* Describes the styling of the one and only element with id="mainheader", note the # in front of mainheader */
 #mainheader {
     background-color: var(--primary-color);
-    font-size: 3rem;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+}
+
+#mainheaderdiv {
     color: white;
+    font-size: 3rem;
+    margin-left: 75px;
 }
 
 #logo-header {
@@ -33,7 +42,19 @@ nav
 {
     height: 2rem;
     line-height: 2rem;
-    background-color: var(--accent-color);
+    margin-left: 100px;
+}
+
+header nav a
+{
+    color: white;
+    display: inline-block;
+}
+
+header nav a:hover
+{
+    background-color: var(--primary-highlight-color);
+    color: black;
 }
 
 /* Describes the styling of all elements with class="parkname", note the . in front of parkname */
@@ -43,6 +64,15 @@ nav
     font-size: 2rem;
     font-weight: bold;
     text-transform: uppercase;
+}
+
+.orderbutton
+{
+    background-color: grey;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    color: white;
+    font-weight: bold;
 }
 
 /* Describes the styling of all <article> elements */
