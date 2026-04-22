@@ -4,7 +4,8 @@ body {
     margin: 0px;
 
     --primary-color: #007936;
-    --primary-highlight-color: #479C5E;
+    --primary-color-nav: #479C5E;
+    --primary-highlight-color-nav: #7ED396;
     --accent-color: #eee;
     --light-text-color: rgb(107, 107, 107);
 }
@@ -28,6 +29,7 @@ body {
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    margin-bottom: 10px;
 }
 
 #logo-header img {
@@ -42,18 +44,25 @@ nav
 {
     height: 2rem;
     line-height: 2rem;
-    margin-left: 100px;
+    background-color: var(--primary-color-nav);
+    position: sticky;
+    display: flex;
+    justify-content: center;
 }
 
-header nav a
+nav a
 {
-    color: white;
+    padding-left: 40px;
+    padding-right: 40px;
     display: inline-block;
+    color: white;
+    text-transform: uppercase;
+    text-decoration: none;
 }
 
-header nav a:hover
+nav a:hover
 {
-    background-color: var(--primary-highlight-color);
+    background-color: var(--primary-highlight-color-nav);
     color: black;
 }
 
