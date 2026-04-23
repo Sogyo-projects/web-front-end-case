@@ -1,6 +1,7 @@
 <!doctype html>
 
 <html lang="nl">
+
 <head>
     <meta charset="utf-8">
 
@@ -14,195 +15,87 @@
 
 <body>
 
-<header id="logo-header">
-    <img src="img/logo_sogyo_rgb_199x200-1.jpg">
-</header>
-<header id="mainheader">
-    <div id="mainheaderdiv">Sogyo Adventure</div>
-</header>
-<nav>
-    <a id="home" href="index.html">
-        Home
-    </a>
+    <header id="logo-header">
+        <a href="index.html"><img src="img/logo_sogyo_rgb_199x200-1.jpg" id="mainlogo"> </a>
+    </header>
+    <header id="mainheader">
+        <div id="mainheaderdiv">Sogyo Adventure</div>
+    </header>
+    <nav>
+        <ul>
+            <li>
+                <a id="home" href="index.html" , class="activepage">
+                    Home
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a id="home" href="index.html">
+                            Test home 1
+                        </a>
+                        <a id="home" href="index.html">
+                            Test home 2
+                        </a>
+                        <a id="home" href="index.html">
+                            Test home 3
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a id="map" href="map.html">
+                    Discover
+                </a>
+            </li>
+            <li>
+                <a id="shoppingbasket" href="shoppingbasket.html">
+                    <span>Shopping basket</span>
+                    <div class="badge"></div>
+                </a>
+            </li>
+            <li>
+                <a id="myorders" href="orders.html">
+                    My orders
+                </a>
+            </li>
+            <li>
+                <a id="admin" href="admin.html">
+                    Admin
+                </a>
+            </li>
+        </ul>
 
-    <a id="map" href="map.html">
-        Discover
-    </a>
-
-    <a id="shoppingbasket" href="shoppingbasket.html">
-        Shopping basket
-        <div class="badge">0</div>
-    </a>
-
-    <a id="myorders" href="orders.html">
-        My orders
-    </a>
-
-    <a id="admin" href="admin.html">
-        Admin
-    </a>
-</nav>
+    </nav>
 
 
-<main>
+    <main>
+    </main>
 
-    <article>
-        <div class="parkname">De Efteling</div>
-        <div class="parkdescription">
-            The Netherlands's most famous theme park. Located in Kaatsheuvel.
-        </div>
-        <div class="order">
-            <div class="prices">
-                <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price">32,-</span></div>
-                <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price">32,-</span></div>
-                <div class="discountrequirement">
-                    <em>Family ticket:</em>
-                    Buy <span class="adults">2</span> adult tickets & <span class="child">2</span> kid tickets for a
-                    <span class="percentage">15</span>% discount!
+    <template id="attractions">
+        <article>
+            <div class="parkname"></div>
+            <div class="parkdescription"></div>
+            <div class="order">
+                <div class="prices">
+                    <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price"></span></div>
+                    <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price"></span></div>
+                    <div class="discountrequirement">
+                        <em>Family ticket:</em>
+                        Buy <span class="adults"></span> adult tickets & <span class="child"></span> kid tickets for a
+                        <span class="percentage"></span>% discount!
+                    </div>
                 </div>
+                <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults" />
+                <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids" />
+                <div class="total"><span class="sign">&euro;</span><span class="price"></span></div>
+                <br>
+                <button class="orderbutton">Add to shopping basket</button>
             </div>
-            <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults"/>
-            <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids"/>
-            <div class="total"><span class="sign">&euro;</span><span class="price">0,-</span></div>
-            <button class="orderbutton">Add to shopping basket</button>
-        </div>
-    </article>
+        </article>
+    </template>
 
-    <article>
-        <div class="parkname">Madurodam</div>
-        <div class="parkdescription">
-            The Netherlands smallest theme park.
-        </div>
-        <div class="order">
-            <div class="prices">
-                <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price">25,-</span></div>
-                <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price">20,-</span></div>
-                <div class="discountrequirement">
-                    <em>Family ticket:</em>
-                    Buy <span class="adults">1</span> adult tickets & <span class="child">2</span> kid tickets for a
-                    <span class="percentage">25</span>% discount!
-                </div>
-            </div>
-            <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults"/>
-            <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids"/>
-            <div class="total"><span class="sign">&euro;</span><span class="price">0,-</span></div>
-            <button class="orderbutton">Add to shopping basket</button>
-        </div>
-    </article>
-
-    <article>
-        <div class="parkname">Toverland</div>
-        <div class="parkdescription">
-            Experience magic and wonder.
-        </div>
-        <div class="order">
-            <div class="prices">
-                <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price">30,-</span></div>
-                <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price">30,-</span></div>
-                <div class="discountrequirement">
-                    <em>Family ticket:</em>
-                    Buy <span class="adults">2</span> adult tickets & <span class="child">2</span> kid tickets for a
-                    <span class="percentage">33</span>% discount!
-                </div>
-            </div>
-            <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults"/>
-            <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids"/>
-            <div class="total"><span class="sign">&euro;</span><span class="price">0,-</span></div>
-            <button class="orderbutton">Add to shopping basket</button>
-        </div>
-    </article>
-
-    <article>
-        <div class="parkname">Walibi Holland</div>
-        <div class="parkdescription">
-            Need an Adrenaline Rush?
-        </div>
-        <div class="order">
-            <div class="prices">
-                <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price">37,-</span></div>
-                <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price">37,-</span></div>
-                <div class="discountrequirement">
-                    <em>Family ticket:</em>
-                    Buy <span class="adults">4</span> adult tickets & <span class="child">0</span> kid tickets for a
-                    <span class="percentage">10</span>% discount!
-                </div>
-            </div>
-            <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults"/>
-            <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids"/>
-            <div class="total"><span class="sign">&euro;</span><span class="price">0,-</span></div>
-            <button class="orderbutton">Add to shopping basket</button>
-        </div>
-    </article>
-
-    <article>
-        <div class="parkname">Duinrell</div>
-        <div class="parkdescription">
-            From the Kikkerbaan to the Tikibad.
-        </div>
-        <div class="order">
-            <div class="prices">
-                <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price">22,-</span></div>
-                <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price">19,-</span></div>
-                <div class="discountrequirement">
-                    <em>Family ticket:</em>
-                    Buy <span class="adults">1</span> adult tickets & <span class="child">3</span> kid tickets for a
-                    <span class="percentage">20</span>% discount!
-                </div>
-            </div>
-            <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults"/>
-            <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids"/>
-            <div class="total"><span class="sign">&euro;</span><span class="price">0,-</span></div>
-            <button class="orderbutton">Add to shopping basket</button>
-        </div>
-    </article>
-
-    <article>
-        <div class="parkname">Slagharen</div>
-        <div class="parkdescription">
-            Fun for the whole family in a true western style.
-        </div>
-        <div class="order">
-            <div class="prices">
-                <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price">28,-</span></div>
-                <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price">20,-</span></div>
-                <div class="discountrequirement">
-                    <em>Family ticket:</em>
-                    Buy <span class="adults">2</span> adult tickets & <span class="child">2</span> kid tickets for a
-                    <span class="percentage">50</span>% discount!
-                </div>
-            </div>
-            <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults"/>
-            <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids"/>
-            <div class="total"><span class="sign">&euro;</span><span class="price">0,-</span></div>
-            <button class="orderbutton">Add to shopping basket</button>
-        </div>
-    </article>
-
-    <article>
-        <div class="parkname">Drievliet</div>
-        <div class="parkdescription">
-            Come and experience our wonderful attractions.
-        </div>
-        <div class="order">
-            <div class="prices">
-                <div class="adultprice">Adults: <span class="sign">&euro;</span><span class="price">26,-</span></div>
-                <div class="kidsprice">Kids: <span class="sign">&euro;</span><span class="price">24,-</span></div>
-                <div class="discountrequirement">
-                    <em>Family ticket:</em>
-                    Buy <span class="adults">1</span> adult tickets & <span class="child">2</span> kid tickets for a
-                    <span class="percentage">25</span>% discount!
-                </div>
-            </div>
-            <label>Adults: </label><input placeholder="adults" type="number" class="numberofadults"/>
-            <label>Kids: </label><input placeholder="kids" type="number" class="numberofkids"/>
-            <div class="total"><span class="sign">&euro;</span><span class="price">0,-</span></div>
-            <button class="orderbutton">Add to shopping basket</button>
-        </div>
-    </article>
-
-</main>
-
-<script src="src/index.js"></script>
-<script src="src/navfloat.js"></script>
+    <script src="src/showbadge.js"></script>
+    <script src="src/index.js"></script>
+    <script src="src/navfloat.js"></script>
 </body>
+
 </html>

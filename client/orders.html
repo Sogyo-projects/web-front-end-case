@@ -14,40 +14,61 @@
     <body>
 
         <header id="logo-header">
-            <img src="img/logo_sogyo_rgb_199x200-1.jpg">
-        </header>
+        <a href="index.html"><img src="img/logo_sogyo_rgb_199x200-1.jpg"></a>
+    </header>
         <header id="mainheader">
             <div id="mainheaderdiv">Sogyo Adventure</div>
         </header>
         <nav>
-            <a id="home" href="index.html">
-                Home
-            </a>
+        <ul>
+            <li>
+                <a id="home" href="index.html">
+                    Home
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a id="home" href="index.html">
+                            Test home 1
+                        </a>
+                        <a id="home" href="index.html">
+                            Test home 2
+                        </a>
+                        <a id="home" href="index.html">
+                            Test home 3
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a id="map" href="map.html">
+                    Discover
+                </a>
+            </li>
+            <li>
+                <a id="shoppingbasket" href="shoppingbasket.html">
+                    Shopping basket
+                    <div class="badge">0</div>
+                </a>
+            </li>
+            <li>
+                <a id="myorders" href="orders.html" class="activepage">
+                    My orders
+                </a>
+            </li>
+            <li>
+                <a id="admin" href="admin.html">
+                    Admin
+                </a>
+            </li>
+        </ul>
 
-            <a id="map" href="map.html">
-                Discover
-            </a>
-
-            <a id="shoppingbasket" href="shoppingbasket.html">
-                Shopping basket
-                <div class="badge">0</div>
-            </a>
-
-            <a id="myorders" href="orders.html">
-                My orders
-            </a>
-
-            <a id="admin" href="admin.html">
-                Admin
-            </a>
-        </nav>
+    </nav>
 
 
         <main>
 
 
         </main>
-
         <script src="src/myorders.js"></script>
     </body>
 </html>

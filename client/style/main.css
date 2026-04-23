@@ -4,19 +4,40 @@ body {
     margin: 0px;
 
     --primary-color: #007936;
+    --primary-color-gradient: #0d773d;
     --primary-color-nav: #479C5E;
     --primary-highlight-color-nav: #7ED396;
     --accent-color: #eee;
     --light-text-color: rgb(107, 107, 107);
 }
 
+@keyframes moveAndRotate {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(85vw) rotate(0deg);
+  }
+  50% {
+    transform: translateX(85vw) rotate(360deg);
+  }
+  100% {
+    transform: translateX(0vw) rotate(360deg);
+  }
+}
+
+#mainlogo {
+    display: inline-block; 
+    /* We'll keep the 3s duration, but you can adjust for speed */
+    animation: moveAndRotate 3s ease-in-out infinite alternate;
+}
+
 /* Describes the styling of the one and only element with id="mainheader", note the # in front of mainheader */
 #mainheader {
-    background-color: var(--primary-color);
+    background-image: linear-gradient(to right, var(--primary-color), var(--primary-color-gradient));
     position: sticky;
     top: 0;
-    display: flex;
-    align-items: center;
+    display: block;
 }
 
 #mainheaderdiv {
@@ -50,17 +71,64 @@ nav
     justify-content: center;
 }
 
-nav a
+nav > ul {
+    display: flex;
+    list-style: none;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav > ul > li > ul {    
+    list-style-type: none;
+    display: none;
+    flex-direction: column;
+    padding: 0;
+    position: absolute;
+}
+
+nav > ul > li:hover > ul {
+    display: flex;
+}
+
+a.activepage {
+    font-weight: bold;
+}
+
+#shoppingbasket {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+nav ul li ul li a {
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 40px;
+    text-align: center;
+    background-color: rgb(140, 143, 139);
+}
+
+nav > ul > li {
+    display: block;
+    position: relative;
+}
+
+nav.submenu {
+    margin: 0;
+}
+
+nav ul li a
 {
     padding-left: 40px;
     padding-right: 40px;
-    display: inline-block;
+    display: block;
     color: white;
     text-transform: uppercase;
     text-decoration: none;
 }
 
-nav a:hover
+nav ul li a:hover
 {
     background-color: var(--primary-highlight-color-nav);
     color: black;
@@ -82,6 +150,8 @@ nav a:hover
     margin-bottom: 10px;
     color: white;
     font-weight: bold;
+    padding: 5px;
+    border-radius: 5px;
 }
 
 /* Describes the styling of all <article> elements */
@@ -96,10 +166,43 @@ article {
 }
 
 .badge {
-    background-color: red;
-    display: none;
+    background-color: black;
     color: white;
     font-weight: bold;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     width: 25px;
-    border-radius: 25px;
+    height: 25px;
+    border-radius: 50%;
+
+    position: absolute;
+    top: -8px;/*calc(2rem-25px)/2;*/
+    right: 10px;
+}
+
+.tickets {
+    padding-left: 15px;
+}
+
+button {
+    background-color: grey;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    color: white;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+#emptyshoppingcartbutton {
+    background-color: grey;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    color: white;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 5px;
 }

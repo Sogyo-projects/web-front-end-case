@@ -1,60 +1,88 @@
 <!doctype html>
 
 <html lang="nl">
-    <head>
-        <meta charset="utf-8">
 
-        <title>Sogyo Adventure</title>
-        <meta name="description" content="The ticket shop for Sogyo employees">
+<head>
+    <meta charset="utf-8">
 
-        <link rel="icon" href="img/favicon.ico" type="image/x-icon">
-        <link rel="stylesheet" href="style/main.css">
-    </head>
+    <title>Sogyo Adventure</title>
+    <meta name="description" content="The ticket shop for Sogyo employees">
 
-    <body>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style/main.css">
+</head>
 
-        <header id="logo-header">
-            <img src="img/logo_sogyo_rgb_199x200-1.jpg">
-        </header>
-        <header id="mainheader">
-            <div id="mainheaderdiv">Sogyo Adventure</div>
-        </header>
-        <nav>
-            <a id="home" href="index.html">
-                Home
-            </a>
+<body>
 
-            <a id="map" href="map.html">
-                Discover
-            </a>
+    <header id="logo-header">
+        <a href="index.html"><img src="img/logo_sogyo_rgb_199x200-1.jpg"></a>
+    </header>
+    <header id="mainheader">
+        <div id="mainheaderdiv">Sogyo Adventure</div>
+    </header>
+    <nav>
+        <ul>
+            <li>
+                <a id="home" href="index.html">
+                    Home
+                </a>
+                <ul class="submenu">
+                    <li>
+                        <a id="home" href="index.html">
+                            Test home 1
+                        </a>
+                        <a id="home" href="index.html">
+                            Test home 2
+                        </a>
+                        <a id="home" href="index.html">
+                            Test home 3
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <a id="map" href="map.html">
+                    Discover
+                </a>
+            </li>
+            <li>
+                <a id="shoppingbasket" href="shoppingbasket.html" class="activepage">
+                    <span>Shopping basket<span>
+                    <div class="badge"></div>
+                </a>
+            </li>
+            <li>
+                <a id="myorders" href="orders.html">
+                    My orders
+                </a>
+            </li>
+            <li>
+                <a id="admin" href="admin.html">
+                    Admin
+                </a>
+            </li>
+        </ul>
+    </nav>
 
-            <a id="shoppingbasket" href="shoppingbasket.html">
-                Shopping basket
-                <div class="badge">0</div>
-            </a>
-
-            <a id="myorders" href="orders.html">
-                My orders
-            </a>
-
-            <a id="admin" href="admin.html">
-                Admin
-            </a>
-        </nav>
 
 
-        <main>
-            <button id="finalizepaymentbutton">Pay now</button>
-        </main>
+    <main>
+        <br>
+        <button id="emptyshoppingcartbutton">Empty shopping cart</button>
+        <button id="finalizepaymentbutton">Pay now</button>
+    </main>
 
-        <template id="ticket">
-            <article>
-                <div>Parkname</div>
-                <div>Adults: </div>
-                <div>Kids:</div>
-                <button>Cancel order</button>
-            </article>
-        </template>
-        <script src="src/navfloat.js"></script>
-    </body>
+    <template id="ticket">
+        <article>
+            <div class="parkname">Parkname</div>
+            <div class="numberofadults">Adults: </div>
+            <div class="numberofkids">Kids:</div>
+            <button>Cancel order</button>
+        </article>
+    </template>
+    <script src="src/showbadge.js"></scriptsrc></script>
+    <script src="src/navfloat.js"></script>
+    <script src="src/shoppingbasket.js"></script>
+</body>
+
 </html>
