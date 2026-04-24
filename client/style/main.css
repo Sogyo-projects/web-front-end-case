@@ -28,7 +28,7 @@ body {
 
 #mainlogo {
     display: inline-block;
-    /*animation: moveAndRotate 3s ease-in-out infinite alternate;*/
+    animation: moveAndRotate 3s ease-in-out infinite alternate;
 }
 
 /* Describes the styling of the one and only element with id="mainheader", note the # in front of mainheader */
@@ -160,8 +160,59 @@ article {
     margin: 5px;
 }
 
+article > div {
+    padding-left: 10px;
+}
+
+input.numberofadults {
+    margin-left: 29px;
+}
+
+input.numberofkids {
+    margin-left: 45px;
+}
+
+.adultprice > .sign {
+    padding-left: 28px;
+    padding-right: 2px;
+}
+
+.kidsprice > .sign {
+    padding-left: 44px;
+    padding-right: 2px;
+}
+
+.total > .sign {
+    padding-left: 35px;
+    padding-right: 2px;
+}
+
+article > .totalprice > .sign {
+    padding-right: 2px;
+}
+
+#cancelorder {
+    margin-top: 10px;
+}
+
 .order {
     padding-top: 25px;
+}
+
+article > div.numberofadults {
+    padding-top: 10px;
+}
+
+article > div.numberofkids {
+    padding-bottom: 20px;
+}
+
+article > div.numberofkids > .number {
+    padding-left: 26px;
+}
+
+article > div.numberofadults > .number {
+    padding-left: 10px;
 }
 
 .badge {

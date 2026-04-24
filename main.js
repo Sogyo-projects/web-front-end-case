@@ -19,7 +19,9 @@ app.use(express.json());
 /**
  * Our code starts here.
  */
-const attractions = [
+let orders = [];
+
+let attractions = [
     { 
         name: "De Efteling",
         description: "The Dutch fairy tale themed park. In high demand!",
@@ -127,11 +129,25 @@ app.get("/api/attractions", function (request, response) {
 app.post("/api/placeorder", function (request, response) {
     console.log("Api call received for /placeorder");
 
-    /**
-     * Send the status code 200 back to the clients browser.
-     * This means OK.
-     */
-    response.sendStatus(200);
+    const order = request.body;
+
+    for (const parkorder of order) {
+    let parkname = parkorder.parkname;
+    let orderedattraction = attractions.find(attraction => attraction.name.toUpperCase() === parkname.toUpperCase());
+
+    let canbeordered = (orderedattraction.available >= (parkorder.numberofadults + parkorder.numberofkids));
+    if (!canbeordered) {
+        return response.status(400).json({message: "Sorry, there are no remaining tickets."});
+    }}
+
+    order.forEach((parkorder) => {
+        let parkname = parkorder.parkname;
+        let orderedattraction = attractions.find(attraction => attraction.name.toUpperCase() === parkname.toUpperCase());
+
+        orders.push(parkorder);
+        orderedattraction.available -= (parkorder.numberofkids + parkorder.numberofadults);
+    });
+    response.status(200).json({message: "Success, tickets ordered!"});
 });
 
 app.get("/api/myorders", function (request, response) {

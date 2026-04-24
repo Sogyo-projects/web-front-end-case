@@ -55,22 +55,25 @@ async function showAttractions() {
         let clone = template.content.cloneNode(true);
 
         clone.querySelector('.parkname').innerHTML = `<strong>${attraction.name}</strong>`;
-        clone.querySelector('.parkdescription').innerHTML = `${attraction.description}`;
-        clone.querySelector('.adultprice').innerHTML += `${attraction.adultPrice}`;
-        clone.querySelector('.kidsprice').innerHTML += `${attraction.kidsPrice}`;
+        clone.querySelector('.parkdescription').innerHTML += `${attraction.description}`;
+        clone.querySelector('.adultprice').querySelector('.price').innerHTML += `${attraction.adultPrice}`;
+        clone.querySelector('.kidsprice').querySelector('.price').innerHTML += `${attraction.kidsPrice}`;
         clone.querySelector('.adults').innerHTML = `${attraction.minimumNumberOfAdults}`;
         clone.querySelector('.child').innerHTML = `${attraction.minimumNumberOfKids}`;
         clone.querySelector('.percentage').innerHTML = `${attraction.discount}`;
-        // const inputadults = clone.querySelector('.numberofadults');
-        // if (inputadults) {
-        //     inputadults.addEventListener("input", updatetotalprice);
-        // }
-        // const inputkids = clone.querySelector('.numberofkids');
-        // if (inputkids) {
-        //     inputkids.addEventListener("input", updatetotalprice);
-        // }
+        clone.querySelector('.total').querySelector('.price').innerText = 0;
+        const inputadults = clone.querySelector('.numberofadults');
+        if (inputadults) {
+            inputadults.addEventListener("input", updatetotalprice);
+        }
+        const inputkids = clone.querySelector('.numberofkids');
+        if (inputkids) {
+            inputkids.addEventListener("input", updatetotalprice);
+        }
         const btn = clone.querySelector(".orderbutton");
-        if (btn) {
+        if (Number(attraction.available) === 0) {
+            btn.innerHTML = 'No tickets available';
+        } else {
             btn.addEventListener("click", orderbuttonclicked);
         }
 
@@ -78,9 +81,33 @@ async function showAttractions() {
     });
 }
 
-// function updatetotalprice(event) {
-//     let totalprice = document.querySelector('.total').querySelector('.price');
-    
-//     totalprice.innerHTML = 
-//     event.target.value
-// }
+function updatetotalprice(event) {
+    const articlepark = event.target.parentNode.parentNode;
+
+    let pricefield = articlepark.querySelector('.total').querySelector('.price');
+
+    const inputadults = articlepark.querySelector('.numberofadults').valueAsNumber || 0;
+    const adultprice = Number(articlepark.querySelector('.adultprice').querySelector('.price').innerText);
+    const inputkids = articlepark.querySelector('.numberofkids').valueAsNumber || 0;
+    const kidsprice = Number(articlepark.querySelector('.kidsprice').querySelector('.price').innerText);
+
+    const adultminimum = Number(articlepark.querySelector('.discountrequirement').querySelector('.adults').innerText);
+    const kidsminimum = Number(articlepark.querySelector('.discountrequirement').querySelector('.child').innerText);
+
+    let isdiscount = (inputadults >= adultminimum && inputkids >= kidsminimum);
+    let discount = Number(articlepark.querySelector('.discountrequirement').querySelector('.percentage').innerText);
+
+    let totalprice = inputadults * adultprice + inputkids * kidsprice;
+
+    if (isdiscount) {
+        totalprice *= ((100 - discount) / 100);
+    }
+
+    if (totalprice % 1 == 0) {
+        pricefield.innerHTML = `${totalprice},-`;
+    } else {
+        pricefield.innerHTML = `${totalprice.toFixed(2)}`;
+    }
+
+
+}
