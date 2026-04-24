@@ -56,12 +56,19 @@ async function showAttractions() {
 
         clone.querySelector('.parkname').innerHTML = `<strong>${attraction.name}</strong>`;
         clone.querySelector('.parkdescription').innerHTML = `${attraction.description}`;
-        clone.querySelector('.order').querySelector('.prices').querySelector('.adultprice').innerHTML += `${attraction.adultPrice}`;
-        clone.querySelector('.order').querySelector('.prices').querySelector('.kidsprice').innerHTML += `${attraction.kidsPrice}`;
-        clone.querySelector('.order').querySelector('.prices').querySelector('.adults').innerHTML = `${attraction.minimumNumberOfAdults}`;
-        clone.querySelector('.order').querySelector('.prices').querySelector('.child').innerHTML = `${attraction.minimumNumberOfKids}`;
-        clone.querySelector('.order').querySelector('.prices').querySelector('.percentage').innerHTML = `${attraction.discount}`;
-
+        clone.querySelector('.adultprice').innerHTML += `${attraction.adultPrice}`;
+        clone.querySelector('.kidsprice').innerHTML += `${attraction.kidsPrice}`;
+        clone.querySelector('.adults').innerHTML = `${attraction.minimumNumberOfAdults}`;
+        clone.querySelector('.child').innerHTML = `${attraction.minimumNumberOfKids}`;
+        clone.querySelector('.percentage').innerHTML = `${attraction.discount}`;
+        // const inputadults = clone.querySelector('.numberofadults');
+        // if (inputadults) {
+        //     inputadults.addEventListener("input", updatetotalprice);
+        // }
+        // const inputkids = clone.querySelector('.numberofkids');
+        // if (inputkids) {
+        //     inputkids.addEventListener("input", updatetotalprice);
+        // }
         const btn = clone.querySelector(".orderbutton");
         if (btn) {
             btn.addEventListener("click", orderbuttonclicked);
@@ -69,5 +76,11 @@ async function showAttractions() {
 
         main.prepend(clone);
     });
-
 }
+
+// function updatetotalprice(event) {
+//     let totalprice = document.querySelector('.total').querySelector('.price');
+    
+//     totalprice.innerHTML = 
+//     event.target.value
+// }

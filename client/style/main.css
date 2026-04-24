@@ -27,9 +27,8 @@ body {
 }
 
 #mainlogo {
-    display: inline-block; 
-    /* We'll keep the 3s duration, but you can adjust for speed */
-    animation: moveAndRotate 3s ease-in-out infinite alternate;
+    display: inline-block;
+    /*animation: moveAndRotate 3s ease-in-out infinite alternate;*/
 }
 
 /* Describes the styling of the one and only element with id="mainheader", note the # in front of mainheader */
