@@ -4,7 +4,9 @@
  * Load the express framework and create an app.
  */
 const express = require('express');
+const pool = require('./db');
 const app = express();
+
 /** 
  * Host all files in the client folder as static resources.
  * That means: localhost:8080/someFileName.js corresponds to client/someFileName.js.
@@ -15,97 +17,6 @@ app.use(express.static('client'));
  * Allow express to understand json serialization.
  */
 app.use(express.json());
-
-/**
- * Our code starts here.
- */
-let orders = [];
-
-let attractions = [
-    { 
-        name: "De Efteling",
-        description: "The Dutch fairy tale themed park. In high demand!",
-        adultPrice: 32,
-        kidsPrice: 32,
-        minimumNumberOfAdults: 2,
-        minimumNumberOfKids: 1,
-        discount: 15,
-        available: 1,
-        location: { lat: 51.649718, lon: 5.043689 },
-    },
-
-    { 
-        name: "Madurodam",
-        description: "The Netherlands smallest theme park.",
-        adultPrice: 25,
-        kidsPrice: 20,
-        minimumNumberOfAdults: 1,
-        minimumNumberOfKids: 2,
-        discount: 25,
-        available: 5,
-        location: { lat: 52.0994779, lon: 4.299619900000039 },
-    },
-
-    { 
-        name: "Toverland",
-        description: "Experience magic and wonder.",
-        adultPrice: 30,
-        kidsPrice: 30,
-        minimumNumberOfAdults: 2,
-        minimumNumberOfKids: 2,
-        discount: 33,
-        available: 3,
-        location: { lat: 51.3968994, lon: 5.9825161 },
-    },
-
-    { 
-        name: "Walibi Holland",
-        description: "Need an Adrenaline Rush?",
-        adultPrice: 37,
-        kidsPrice: 37,
-        minimumNumberOfAdults: 4,
-        minimumNumberOfKids: 0,
-        discount: 10,
-        available: 20,
-        location: { lat: 52.438554, lon: 5.766986 },
-    },
-    
-    { 
-        name: "Duinrell",
-        description: "From the Kikkerbaan to the Tikibad.",
-        adultPrice: 22,
-        kidsPrice: 19,
-        minimumNumberOfAdults: 1,
-        minimumNumberOfKids: 3,
-        discount: 7,
-        available: 20,
-        location: { lat: 52.147433, lon: 4.383922 },
-    }, 
-
-    { 
-        name: "Slagharen",
-        description: "Fun for the whole family in a true western style.",
-        adultPrice: 28,
-        kidsPrice: 20,
-        minimumNumberOfAdults: 2,
-        minimumNumberOfKids: 2,
-        discount: 50,
-        available: 2,
-        location: { lat: 52.6249522, lon: 6.563149500000009 },
-    }, 
-
-    { 
-        name: "Drievliet",
-        description: "Come and experience our wonderful attractions.",
-        adultPrice: 26,
-        kidsPrice: 24,
-        minimumNumberOfAdults: 1,
-        minimumNumberOfKids: 2,
-        discount: 25,
-        available: 0,
-        location: { lat: 52.052608, lon: 4.352633 },
-    }, 
-]
 
 /**
  * A route is like a method call. It has a name, some parameters and some return value.
@@ -120,33 +31,73 @@ let attractions = [
  * the Express framework will call one of the methods defined here.
  * These are just regular functions. You can edit, expand or rewrite the code here as needed.
  */
-app.get("/api/attractions", function (request, response) {
+app.get("/api/attractions", async (request, response) => {
     console.log("Api call received for /attractions");
 
-    response.json(attractions)
+    try {
+        const attractionsdata = await pool.query('SELECT * FROM attractions');
+        response.json(attractionsdata.rows);
+    } catch (err) {
+        console.error(err.message);
+        response.status(500).json({ error: err.message});
+    }
 });
 
-app.post("/api/placeorder", function (request, response) {
+app.post("/api/placeorder", async function (request, response) {
     console.log("Api call received for /placeorder");
 
     const order = request.body;
 
+    console.log(order[0].parkprice);
+
+    try {
+        attractions = (await pool.query('SELECT * FROM attractions')).rows;
+    } catch (error) {
+        console.error(error.message);
+        response.status(500).json({ error: error.message});
+        return;
+    }
+
     for (const parkorder of order) {
-    let parkname = parkorder.parkname;
-    let orderedattraction = attractions.find(attraction => attraction.name.toUpperCase() === parkname.toUpperCase());
-
-    let canbeordered = (orderedattraction.available >= (parkorder.numberofadults + parkorder.numberofkids));
-    if (!canbeordered) {
-        return response.status(400).json({message: "Sorry, there are no remaining tickets."});
-    }}
-
-    order.forEach((parkorder) => {
         let parkname = parkorder.parkname;
         let orderedattraction = attractions.find(attraction => attraction.name.toUpperCase() === parkname.toUpperCase());
 
-        orders.push(parkorder);
-        orderedattraction.available -= (parkorder.numberofkids + parkorder.numberofadults);
-    });
+        let canbeordered = (orderedattraction.available_tickets >= (parkorder.numberofadults + parkorder.numberofkids));
+        if (!canbeordered) {
+            return response.status(400).json({message: "Sorry, there are no remaining tickets."});
+        }
+    }
+
+    const testuserid = (await pool.query('SELECT id FROM users WHERE username = $1', ['test_user'])).rows[0].id;
+
+    let totalprice = 0;
+    for (const ord of order) {
+        totalprice += ord.parkprice;
+    }
+
+    const order_id = (await pool.query('INSERT INTO orders (price, user_id) VALUES ($1, $2) RETURNING ' +
+        'id', [totalprice, testuserid])).rows[0].id;
+
+    for (const parkorder of order) {
+        let parkname = parkorder.parkname;
+        let orderedattraction = attractions.find(attraction => attraction.name.toUpperCase() === parkname.toUpperCase());
+
+        let orderlineprice = Number(parkorder.parkprice);
+        let parkid = (await pool.query('SELECT id FROM attractions WHERE name = $1', [orderedattraction.name])).rows[0].id;
+
+        if (parkorder.numberofadults >= orderedattraction.min_adults && parkorder.numberofkids >= orderedattraction.min_kids) {
+            orderlineprice *= ((100 - orderedattraction.discount) / 100);
+        }
+
+        console.log(orderlineprice);
+
+        await pool.query('INSERT INTO orderlines (price, park_id, number_adults, number_kids, order_id) VALUES ($1, $2, $3, $4, $5)',
+            [orderlineprice, parkid, parkorder.numberofadults, parkorder.numberofkids, order_id]);
+
+        let orderedattraction_available = orderedattraction.available_tickets - (parkorder.numberofkids + parkorder.numberofadults);
+
+        await pool.query('UPDATE attractions SET available_tickets = $1 WHERE name = $2', [orderedattraction_available, orderedattraction.name]);
+    }
     response.status(200).json({message: "Success, tickets ordered!"});
 });
 
@@ -161,7 +112,6 @@ app.get("/api/admin/edit", function (request, response) {
 
     response.sendStatus(200);
 });
-
 
 /**
  * Make our webserver available on port 8000.

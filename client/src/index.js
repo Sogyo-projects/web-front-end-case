@@ -8,32 +8,42 @@ function orderbuttonclicked(event) {
     const numberofadults = Number(order.querySelector('.numberofadults').value);
     const numberofkids = Number(order.querySelector('.numberofkids').value);
 
-    console.log('Park: ' + parkname + '\n' +
-        'Number of adults: ' + numberofadults + '\n' +
-        'Number of kids: ' + numberofkids);
+    const adultprice = Number(article.querySelector('.adultprice .price').innerText)
+    const kidsprice = Number(article.querySelector('.kidsprice .price').innerText);
 
-    saveOrderInShoppingBasket(parkname, numberofadults, numberofkids);
+    const min_adults = Number(article.querySelector('.order .prices .discountrequirement .adults').innerText);
+    const min_kids = Number(article.querySelector('.order .prices .discountrequirement .child').innerText);
+    const discount = Number(article.querySelector('.order .prices .discountrequirement .percentage').innerText);
+
+    let parkprice = Number(numberofadults * adultprice + numberofkids * kidsprice);
+    if (numberofadults >= min_adults && numberofkids >= min_kids) {
+        parkprice *= ((100 - discount) / 100);
+    }
+
+    saveOrderInShoppingBasket(parkname, numberofadults, numberofkids, parkprice);
 }
 
-function saveOrderInShoppingBasket(parkname, numberofadults, numberofkids) {
+function saveOrderInShoppingBasket(parkname, numberofadults, numberofkids, parkprice) {
     let validOrder = (numberofadults >= 0 && numberofkids >= 0 && numberofadults + numberofkids > 0);
 
     if (validOrder) {
         let raw = localStorage.getItem('winkelwagendata');
-        winkelwagendata = raw ? JSON.parse(raw) : [];
+        let winkelwagendata = raw ? JSON.parse(raw) : [];
 
-        let order = winkelwagendata.find(order => order.parkname === parkname);
+        let orderline = winkelwagendata.find(order => order.parkname === parkname);
 
-        if (order) {
-            order.numberofadults += numberofadults;
-            order.numberofkids += numberofkids;
+        if (orderline) {
+            orderline.numberofadults += numberofadults;
+            orderline.numberofkids += numberofkids;
+            orderline.parkprice = parkprice;
         } else {
-            order = {
+            orderline = {
                 parkname: parkname,
                 numberofadults: numberofadults,
-                numberofkids: numberofkids
+                numberofkids: numberofkids,
+                parkprice: parkprice
             }
-            winkelwagendata.push(order);
+            winkelwagendata.push(orderline);
         }
 
         raw = JSON.stringify(winkelwagendata);
@@ -44,23 +54,31 @@ function saveOrderInShoppingBasket(parkname, numberofadults, numberofkids) {
 }
 
 async function showAttractions() {
-    let attractionsfetch = await fetch("api/attractions");
-    const attractions = await attractionsfetch.json();
+    try {
+        const attractionsfetch = await fetch("api/attractions");
+        const attractions = await attractionsfetch.json();
+
+        insertShoppingCartHTML(attractions);
+
+    } catch (error) {
+        console.error("Failed to load attractions from database.", error);
+    }
+}
+
+function insertShoppingCartHTML(attractions) {
     const main = document.querySelector('main');
     const template = document.getElementById('attractions');
-
-    console.log(attractions[0]);
 
     attractions.forEach((attraction, index) => {
         let clone = template.content.cloneNode(true);
 
         clone.querySelector('.parkname').innerHTML = `<strong>${attraction.name}</strong>`;
         clone.querySelector('.parkdescription').innerHTML += `${attraction.description}`;
-        clone.querySelector('.adultprice').querySelector('.price').innerHTML += `${attraction.adultPrice}`;
-        clone.querySelector('.kidsprice').querySelector('.price').innerHTML += `${attraction.kidsPrice}`;
-        clone.querySelector('.adults').innerHTML = `${attraction.minimumNumberOfAdults}`;
-        clone.querySelector('.child').innerHTML = `${attraction.minimumNumberOfKids}`;
+        clone.querySelector('.adultprice').querySelector('.price').innerHTML += `${attraction.adult_price}`;
+        clone.querySelector('.kidsprice').querySelector('.price').innerHTML += `${attraction.kids_price}`;
         clone.querySelector('.percentage').innerHTML = `${attraction.discount}`;
+        clone.querySelector('.adults').innerHTML = `${attraction.min_adults}`;
+        clone.querySelector('.child').innerHTML = `${attraction.min_kids}`;
         clone.querySelector('.total').querySelector('.price').innerText = 0;
         const inputadults = clone.querySelector('.numberofadults');
         if (inputadults) {
@@ -71,7 +89,7 @@ async function showAttractions() {
             inputkids.addEventListener("input", updatetotalprice);
         }
         const btn = clone.querySelector(".orderbutton");
-        if (Number(attraction.available) === 0) {
+        if (Number(attraction.available_tickets) === 0) {
             btn.innerHTML = 'No tickets available';
         } else {
             btn.addEventListener("click", orderbuttonclicked);
@@ -81,21 +99,34 @@ async function showAttractions() {
     });
 }
 
-function updatetotalprice(event) {
+async function updatetotalprice(event) {
     const articlepark = event.target.parentNode.parentNode;
+    let attractions;
+
+    try {
+        const attractionsfetch = await fetch('api/attractions');
+        if (!attractionsfetch.ok) {throw new Error("Database fetch failed.")}
+        attractions = await attractionsfetch.json();
+    } catch (error) {
+        console.error(error.message);
+        return;
+    }
+
+    const attractionname = articlepark.querySelector('.parkname').innerText;
+    const attraction = attractions.find(n => n.name.toUpperCase() === attractionname.toUpperCase());
 
     let pricefield = articlepark.querySelector('.total').querySelector('.price');
 
     const inputadults = articlepark.querySelector('.numberofadults').valueAsNumber || 0;
-    const adultprice = Number(articlepark.querySelector('.adultprice').querySelector('.price').innerText);
+    const adultprice = attraction.adult_price;
     const inputkids = articlepark.querySelector('.numberofkids').valueAsNumber || 0;
-    const kidsprice = Number(articlepark.querySelector('.kidsprice').querySelector('.price').innerText);
+    const kidsprice = attraction.kids_price;
 
-    const adultminimum = Number(articlepark.querySelector('.discountrequirement').querySelector('.adults').innerText);
-    const kidsminimum = Number(articlepark.querySelector('.discountrequirement').querySelector('.child').innerText);
+    const adultminimum = attraction.min_adults;
+    const kidsminimum = attraction.min_kids;
 
     let isdiscount = (inputadults >= adultminimum && inputkids >= kidsminimum);
-    let discount = Number(articlepark.querySelector('.discountrequirement').querySelector('.percentage').innerText);
+    let discount = attraction.discount;
 
     let totalprice = inputadults * adultprice + inputkids * kidsprice;
 
@@ -108,6 +139,4 @@ function updatetotalprice(event) {
     } else {
         pricefield.innerHTML = `${totalprice.toFixed(2)}`;
     }
-
-
 }

@@ -8,7 +8,7 @@ finalizepaymentbutton.addEventListener("click", finalizepayment);
 
 async function showShoppingCart() {
     let raw = localStorage.getItem('winkelwagendata');
-    winkelwagendata = raw ? JSON.parse(raw) : [];
+    let winkelwagendata = raw ? JSON.parse(raw) : [];
 
     let main = document.querySelector("main");
 
@@ -17,8 +17,8 @@ async function showShoppingCart() {
     const existingTickets = main.querySelectorAll('article');
     existingTickets.forEach(ticket => ticket.remove());
 
-    let attractions = await fetch("api/attractions");
-    attractions = await attractions.json();
+    //let attractions = await fetch("api/attractions");
+    //attractions = await attractions.json();
 
     winkelwagendata.forEach((order, index) => {
         let clone = template.content.cloneNode(true);
@@ -28,21 +28,12 @@ async function showShoppingCart() {
         clone.querySelector('.numberofadults').querySelector('.number').innerHTML = `<strong>${order.numberofadults}</strong>`;
         clone.querySelector('.numberofkids').querySelector('.number').innerHTML = ` <strong>${order.numberofkids}</strong>`;
 
-        const attraction = attractions.find(a => a.name.toUpperCase() === order.parkname.toUpperCase());
+        let parkprice = order.parkprice;
 
-        let totalprice = order.numberofadults * attraction.adultPrice +  order.numberofkids * attraction.kidsPrice;
-
-        let isdiscount = (order.numberofadults >= attraction.minimumNumberOfAdults && order.numberofkids >= attraction.minimumNumberOfKids);
-        let discount = Number(attraction.discount);
-
-        if (isdiscount) {
-            totalprice *= ((100 - discount) / 100);
-        }
-
-        if (Number(totalprice) % 1 === 0) {
-            clone.querySelector('.totalprice').querySelector('.price').innerHTML = `${totalprice},-`;
+        if (Number(parkprice) % 1 === 0) {
+            clone.querySelector('.totalprice').querySelector('.price').innerHTML = `${parkprice},-`;
         } else {
-            clone.querySelector('.totalprice').querySelector('.price').innerHTML = `${totalprice.toFixed(2)}`;
+            clone.querySelector('.totalprice').querySelector('.price').innerHTML = `${parkprice.toFixed(2)}`;
         }
 
         clone.querySelector('button').addEventListener("click", () => emptyTicket(index));
@@ -53,7 +44,7 @@ async function showShoppingCart() {
 
 function emptyTicket(index) {
     raw = localStorage.getItem('winkelwagendata');
-    winkelwagendata = JSON.parse(raw);
+    let winkelwagendata = JSON.parse(raw);
 
     winkelwagendata.splice(index,1);
 
@@ -70,9 +61,7 @@ function emptyShoppingCart() {
 }
 
 async function finalizepayment() {
-    const tickets = document.querySelector('main').querySelectorAll('article');
-
-    rawwinkelwagendata = localStorage.getItem('winkelwagendata');
+    const rawwinkelwagendata = localStorage.getItem('winkelwagendata');
 
     let placeorder = await fetch("api/placeorder", {
         method: 'POST',
