@@ -4,6 +4,7 @@
   "description": "Het project voor de Ticketshop opdracht",
   "main": "main.js",
   "dependencies": {
-    "express": "^4.16.4"
+    "express": "^4.16.4",
+    "pg": "^8.20.0"
   }
 }
