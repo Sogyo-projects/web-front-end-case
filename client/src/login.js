@@ -1,4 +1,5 @@
 document.getElementById("loginForm").addEventListener("submit", login);
+document.getElementById("registerForm").addEventListener("submit", register);
 
 function toggleAuth() {
     const loginDiv = document.getElementById('loginContainer');
@@ -47,6 +48,51 @@ async function login(event) {
             console.error("Login failed with status:", result.status);
         }
     } catch (error) {
+        alert("Login failed: " + error);
         console.error("Login failed.", error);
+    }
+}
+
+async function register(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("regUsername").value;
+    const password = document.getElementById("regPassword").value;
+    const confirmpassword = document.getElementById("regConfirmPassword").value;
+
+    if (password !== confirmpassword) {
+        alert("Registration failed: entered passwords are not equal.");
+        return;
+    }
+
+    const credentials = {
+        username: username,
+        password: password
+    };
+
+    try {
+        const result = await fetch("api/register", {
+            method: 'POST',
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(credentials)
+        });
+
+        if (result.ok) {
+            const resultdata = await result.json();
+
+            console.log("Registration successful! User ID:", resultdata.userId);
+            alert("Registration successful!");
+
+            toggleAuth();
+
+        } else {
+            const errorText = await result.text();
+            alert("Registration failed: " + errorText);
+            console.error("Login failed with status:", result.status);
+        }
+    } catch (error) {
+        console.error("Registration failed.", error);
     }
 }

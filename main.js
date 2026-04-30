@@ -43,7 +43,10 @@ app.get("/api/attractions", async (request, response) => {
 app.post("/api/placeorder", async function (request, response) {
     console.log("Api call received for /placeorder");
 
-    const order = request.body;
+    const envelope = request.body;
+    const userId = envelope.userId;
+
+    const order = envelope.items;
 
     console.log(order[0].parkprice);
 
@@ -65,15 +68,13 @@ app.post("/api/placeorder", async function (request, response) {
         }
     }
 
-    const testuserid = (await pool.query('SELECT id FROM users WHERE username = $1', ['test_user'])).rows[0].id;
-
     let totalprice = 0;
     for (const ord of order) {
         totalprice += ord.parkprice;
     }
 
     const order_id = (await pool.query('INSERT INTO orders (price, user_id) VALUES ($1, $2) RETURNING ' +
-        'id', [totalprice, testuserid])).rows[0].id;
+        'id', [totalprice, userId])).rows[0].id;
 
     for (const parkorder of order) {
         let parkname = parkorder.parkname;
@@ -104,7 +105,7 @@ app.post("/api/login", async (req, res) => {
     const { username, password } = req.body;
 
     const result = await pool.query(
-        'SELECT id FROM users WHERE username = $1 AND password_hash = $2',
+        'SELECT id FROM users WHERE username = $1 AND password = $2',
         [username, password]
     );
 
@@ -113,6 +114,28 @@ app.post("/api/login", async (req, res) => {
         res.json({ userId: result.rows[0].id });
     } else {
         res.status(401).send("Login failed");
+    }
+});
+
+app.post("/api/register", async (req, res) => {
+    console.log('Api call received for /register');
+
+    const { username, password } = req.body;
+
+    try {
+        const result = await pool.query(
+            'INSERT INTO users (username, password) VALUES ($1, $2) RETURNING id',
+            [username, password]
+        );
+
+        if (result.rows.length > 0) {
+            res.json({userId: result.rows[0].id })
+        } else {
+            res.status(401).send("Registration failed");
+        }
+    } catch (error) {
+        console.log("Database error", error.message);
+        res.status(500).send("Registration failed due to a server error.");
     }
 });
 

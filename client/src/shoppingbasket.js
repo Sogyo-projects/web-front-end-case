@@ -60,20 +60,43 @@ function emptyShoppingCart() {
     showShoppingCart();
 }
 
+function checkIfLoggedIn() {
+    const userId = localStorage.getItem("currentUserId");
+
+    return userId ? userId : 0;
+}
+
 async function finalizepayment() {
+    const userId = checkIfLoggedIn()
+
+    if (!userId) {
+        alert("User not logged in, can't place an order");
+        return;
+    }
+
     const rawwinkelwagendata = localStorage.getItem('winkelwagendata');
+    if (!rawwinkelwagendata) {
+        alert("Winkelwagen leeg, er valt niets te bestellen!");
+    }
+
+    const winkelwagendata = JSON.parse(rawwinkelwagendata);
+
+    const envelope = {
+        userId: userId,
+        items: winkelwagendata
+    };
 
     let placeorder = await fetch("api/placeorder", {
         method: 'POST',
         headers: {
             "Content-Type": "application/json"
         },
-        body: rawwinkelwagendata
+        body: JSON.stringify(envelope)
     });
 
-    if (Number(placeorder.status) === 400) {
+    if (placeorder.status === 400) {
         alert(`Unfortunately, there are not enough tickets.`);
-    } else if (Number(placeorder.status) == 200) {
+    } else if (placeorder.ok) {
         emptyShoppingCart();
         window.location.replace("orderplaced.html");
     }
