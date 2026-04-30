@@ -1,0 +1,44 @@
+-- Notes: Queries to database --
+
+1. Users can see a list of all active events
+
+    SELECT * FROM attractions
+
+
+2. Users can see a list of all events near a given location (GPS) within 50 kilometers
+
+    Gebruik PostGIS extension
+
+    SELECT * FROM attractions WHERE ST_DistanceSphere(
+        ST_MakePoint(longitude, latitude),
+        ST_MakePoint(USER_LONG, USER_LAT)
+    ) <= 50 * 1000
+    ORDER BY ST_DistanceSphere(
+        ST_MakePoint(longitude, latitude),
+        ST_MakePoint(USER_LONG, USER_LAT)
+    );
+
+3. Users can buy tickets for an event
+
+    INSERT INTO orders (price, user_id) VALUES ($1, $2) RETURNING id'
+    INSERT INTO orderlines (price, park_id, number_adults, number_kids, order_id) VALUES ($1, $2, $3, $4, $5)
+    UPDATE attractions SET available_tickets = $1 WHERE name = $2
+
+4. Customers can see a list of all bought tickets
+
+
+
+
+5. An administrator can see all events
+
+
+
+
+6. An administrator can add/update/delete events
+
+
+
+
+7. An administrator can see a list of all customers
+
+
