@@ -1,0 +1,79 @@
+/* Unified container for both Login and Registration */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Space out the labels and inputs */
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input {
+    /* Changed from 450px to 100% so it fits inside the 400px container */
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Style the buttons (Targeting both Login and Register) */
+.auth-button {
+    width: 100%;
+    padding: 12px;
+    /* Using your Sogyo green variable from main.css */
+    background-color: var(--primary-color, #007936);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.auth-button:hover {
+    filter: brightness(90%);
+}
+
+/* Specific style for Register button to distinguish it (Optional) */
+.register-style {
+    background-color: #555; /* A neutral grey to contrast with the Green login */
+}
+
+/* Styling for the "Register here" / "Login here" links */
+.toggle-text {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--light-text-color);
+}
+
+.toggle-text a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.toggle-text a:hover {
+    text-decoration: underline;
+}
+
+/* For error messages */
+.error-message {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+}

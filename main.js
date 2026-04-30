@@ -13,9 +13,6 @@ const app = express();
  */
 app.use(express.static('client'));
 
-/**
- * Allow express to understand json serialization.
- */
 app.use(express.json());
 
 /**
@@ -99,6 +96,24 @@ app.post("/api/placeorder", async function (request, response) {
         await pool.query('UPDATE attractions SET available_tickets = $1 WHERE name = $2', [orderedattraction_available, orderedattraction.name]);
     }
     response.status(200).json({message: "Success, tickets ordered!"});
+});
+
+app.post("/api/login", async (req, res) => {
+    console.log('Api call received for /login');
+
+    const { username, password } = req.body;
+
+    const result = await pool.query(
+        'SELECT id FROM users WHERE username = $1 AND password_hash = $2',
+        [username, password]
+    );
+
+    if (result.rows.length > 0) {
+        // Send the ID back to the frontend
+        res.json({ userId: result.rows[0].id });
+    } else {
+        res.status(401).send("Login failed");
+    }
 });
 
 app.get("/api/myorders", function (request, response) {

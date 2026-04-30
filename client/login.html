@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login page</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style/login.css">
+    <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+<header id="logo-header">
+    <a href="index.html"><img src="img/logo_sogyo_rgb_199x200-1.jpg" id="mainlogo"> </a>
+</header>
+<header id="mainheader">
+    <div id="mainheaderdiv">Sogyo Adventure</div>
+</header>
+<nav>
+    <ul>
+        <li>
+            <a id="home" href="index.html" , class="activepage">
+                Home
+            </a>
+            <ul class="submenu">
+                <li>
+                    <a id="home1" href="index.html">
+                        Test home 1
+                    </a>
+                    <a id="home2" href="index.html">
+                        Test home 2
+                    </a>
+                    <a id="home3" href="index.html">
+                        Test home 3
+                    </a>
+                </li>
+            </ul>
+        </li>
+        <li>
+            <a id="map" href="map.html">
+                Discover
+            </a>
+        </li>
+        <li>
+            <a id="shoppingbasket" href="shoppingbasket.html">
+                <span>Shopping basket</span>
+                <div class="badge"></div>
+            </a>
+        </li>
+        <li>
+            <a id="myorders" href="orders.html">
+                My orders
+            </a>
+        </li>
+        <li>
+            <a id="admin" href="admin.html">
+                Admin
+            </a>
+        </li>
+    </ul>
+
+</nav>
+
+<main>
+
+    <div id="loginContainer" class="auth-container">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="loginUsername" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button type="submit" class="auth-button">Login</button>
+            <p class="toggle-text">Don't have an account? <a href="#" onclick="toggleAuth()">Register here</a></p>
+        </form>
+    </div>
+
+    <div id="registerContainer" class="auth-container" style="display: none;">
+        <h2>Create Account</h2>
+        <form id="registerForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="regUsername" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" required>
+            </div>
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" id="regConfirmPassword" required>
+            </div>
+            <button type="submit" class="auth-button register-style">Register</button>
+            <p class="toggle-text">Already have an account? <a href="#" onclick="toggleAuth()">Login here</a></p>
+        </form>
+    </div>
+</main>
+<script src="src/login.js"></script>
+</body>
+</html>
