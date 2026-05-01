@@ -139,10 +139,25 @@ app.post("/api/register", async (req, res) => {
     }
 });
 
-app.get("/api/myorders", function (request, response) {
+app.get("/api/myorders/:userId", async function (request, response) {
     console.log("Api call received for /myorders");
 
-    response.sendStatus(200);
+    const userId = request.params.userId;
+
+    try {
+        const orders = await pool.query('SELECT o.id as order_id, o.price as order_price, ol.id as orderline_id, ol.price as orderline_price, ol.number_adults as orderline_number_adults, ol.number_kids as orderline_number_kids, a.name as parkname from orders o join orderlines ol ON o.id = ol.order_id ' +
+            'JOIN attractions a ON ol.park_id = a.id WHERE user_id = $1 ORDER BY o.id DESC', [userId]);
+
+        if (orders.rows.length > 0) {
+            response.json(orders.rows);
+        } else {
+            response.json();
+        }
+
+    } catch (error) {
+        console.error("Database error", error);
+        response.status(500).send("Failed to retrieve order history.");
+    }
 });
 
 app.get("/api/admin/edit", function (request, response) {

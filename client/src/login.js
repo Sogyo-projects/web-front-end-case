@@ -1,5 +1,23 @@
 document.getElementById("loginForm").addEventListener("submit", login);
 document.getElementById("registerForm").addEventListener("submit", register);
+document.getElementById("logout").addEventListener("click", logout);
+
+showBadge();
+
+if (localStorage.getItem("currentUserId")) {
+    document.getElementById('myorders').style.display = 'block';
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('logout').style.display = 'block';
+
+    if (Number(localStorage.getItem("currentUserId")) === 2) {
+        document.getElementById('admin').style.display = 'block';
+    }
+}
+
+function logout() {
+    localStorage.removeItem("currentUserId");
+    location.reload();
+}
 
 function toggleAuth() {
     const loginDiv = document.getElementById('loginContainer');
@@ -42,6 +60,8 @@ async function login(event) {
             console.log("Login successful! User ID:", resultdata.userId);
 
             window.location.replace("index.html");
+
+            document.getElementById('myorders').style.display= 'block';
         } else {
             const errorText = await result.text();
             alert("Login failed: " + errorText);

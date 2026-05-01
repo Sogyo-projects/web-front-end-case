@@ -1,6 +1,18 @@
 showShoppingCart();
 showBadge();
 
+document.getElementById("logout").addEventListener("click", logout);
+
+if (localStorage.getItem("currentUserId")) {
+    document.getElementById('myorders').style.display = 'block';
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('logout').style.display = 'block';
+
+    if (Number(localStorage.getItem("currentUserId")) === 2) {
+        document.getElementById('admin').style.display = 'block';
+    }
+}
+
 const emptyshoppingcartbutton = document.getElementById("emptyshoppingcartbutton");
 const finalizepaymentbutton = document.getElementById("finalizepaymentbutton");
 emptyshoppingcartbutton.addEventListener("click", emptyShoppingCart);
@@ -9,6 +21,14 @@ finalizepaymentbutton.addEventListener("click", finalizepayment);
 async function showShoppingCart() {
     let raw = localStorage.getItem('winkelwagendata');
     let winkelwagendata = raw ? JSON.parse(raw) : [];
+
+    if (winkelwagendata.length > 0) {
+        document.getElementById('emptyshoppingcartbutton').style.display = 'inline-block';
+        document.getElementById('finalizepaymentbutton').style.display = 'inline-block';
+    } else {
+        document.getElementById('emptyshoppingcartbutton').style.display = 'none';
+        document.getElementById('finalizepaymentbutton').style.display = 'none';
+    }
 
     let main = document.querySelector("main");
 
@@ -27,8 +47,8 @@ async function showShoppingCart() {
 
         clone.querySelector('.numberofadults').querySelector('.number').innerHTML = `<strong>${order.numberofadults}</strong>`;
         clone.querySelector('.numberofkids').querySelector('.number').innerHTML = ` <strong>${order.numberofkids}</strong>`;
-
         let parkprice = order.parkprice;
+
 
         if (Number(parkprice) % 1 === 0) {
             clone.querySelector('.totalprice').querySelector('.price').innerHTML = `${parkprice},-`;
@@ -53,6 +73,12 @@ function emptyTicket(index) {
     showShoppingCart();
     showBadge();
 }
+
+function logout() {
+    localStorage.removeItem("currentUserId");
+    location.reload();
+}
+
 
 function emptyShoppingCart() {
     localStorage.removeItem('winkelwagendata');

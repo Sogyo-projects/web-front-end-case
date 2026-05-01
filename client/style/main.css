@@ -248,6 +248,30 @@ button {
 }
 
 #emptyshoppingcartbutton {
+    display: none;
+}
+
+#finalizepaymentbutton {
+    display: none;
+}
+
+#logout {
+    cursor: pointer;
+}
+
+#myorders {
+    display: none;
+}
+
+#logout {
+    display: none;
+}
+
+#admin {
+    display: none;
+}
+
+#emptyshoppingcartbutton {
     background-color: grey;
     margin-left: 10px;
     margin-bottom: 10px;
