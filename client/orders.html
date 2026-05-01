@@ -9,6 +9,7 @@
 
         <link rel="icon" href="img/favicon.ico" type="image/x-icon">
         <link rel="stylesheet" href="style/main.css">
+        <link rel="stylesheet" href="style/orders.css">
     </head>
 
     <body>
@@ -60,15 +61,51 @@
                     Admin
                 </a>
             </li>
+            <li>
+                <a id="login">
+                    Login
+                </a>
+            </li>
+            <li>
+                <a id="logout">
+                    Logout
+                </a>
+            </li>
         </ul>
 
     </nav>
 
 
         <main>
-
-
+            <h2>Order History</h2>
+            <div id="orders-display-container">
+                <!-- JS will inject orders here -->
+            </div>
         </main>
+
+        <!-- Template for a full Order -->
+        <template id="order-history-template">
+            <section class="order-history-card">
+                <header class="order-header">
+                    Order #<span class="order-id"></span>
+                    <span class="order-total-label">Total: &euro;<span class="order-total-amount"></span></span>
+                </header>
+                <div class="order-items-list">
+                    <!-- orderline-template items go here -->
+                </div>
+            </section>
+        </template>
+
+        <!-- Template for an individual park within an order -->
+        <template id="orderline-template">
+            <article class="history-item">
+                <div class="parkname"></div>
+                <div class="numberofadults">Adults: <span class="number"></span></div>
+                <div class="numberofkids">Kids: <span class="number"></span></div>
+                <div class="totalprice">Price: <span class="sign">&euro;</span><span class="price"></span></div>
+            </article>
+        </template>
+
         <script src="src/myorders.js"></script>
     </body>
 </html>
