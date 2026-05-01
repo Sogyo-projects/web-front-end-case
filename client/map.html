@@ -11,6 +11,10 @@
     <link rel="icon" href="img/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style/main.css">
     <link rel="stylesheet" href="style/map.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
 </head>
 
 <body>
@@ -27,19 +31,6 @@
                 <a id="home" href="index.html">
                     Home
                 </a>
-                <ul class="submenu">
-                    <li>
-                        <a id="home" href="index.html">
-                            Test home 1
-                        </a>
-                        <a id="home" href="index.html">
-                            Test home 2
-                        </a>
-                        <a id="home" href="index.html">
-                            Test home 3
-                        </a>
-                    </li>
-                </ul>
             </li>
             <li>
                 <a id="map" href="map.html" class="activepage">
@@ -67,22 +58,32 @@
                     Login
                 </a>
             </li>
+            <li>
+                <a id="logout">
+                    Logout
+                </a>
+            </li>
         </ul>
 
     </nav>
 
 
 
-    <main>
-
+    <main class="map-page">
         <div id="discoverablemap">
-
         </div>
-
+        <div id="map-controls">
+            <input type="number" id="user-lat" placeholder="Latitude (e.g. 52.1)">
+            <input type="number" id="user-lon" placeholder="Longitude (e.g. 5.2)">
+            <button id="search-radius-btn">Search 50km Radius</button>
+        </div>
     </main>
     <script src="src/showbadge.js"></script>
-    <script src="src/index.js"></script>
     <script src="src/navfloat.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <script src="src/map.js"></script>
 </body>
 
 </html>
